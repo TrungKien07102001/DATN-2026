@@ -135,7 +135,7 @@ studyguard/
         ├── study.js   # buổi học: tập trung, ngủ gật, chống ảnh chụp, tạm dừng, tiếp tục
         ├── tools.js   # công cụ học tập
         ├── app.js     # điểm danh, đăng ký, bài học, lịch sử, cài đặt, PIN, nơi lưu dữ liệu
-        └── utils.js
+        └── utils.js   # hỗ trợ các thao tác như truy vấn và tạo phần tử HTML, định dạng thời gian, xử lý chuỗi, tạo mã định danh, hiển thị thông báo, phát âm thanh cảnh báo và xây dựng các hộp thoại tương tác với người dùng
 ```
 
 ## 🛠️ Xử lý lỗi thường gặp
