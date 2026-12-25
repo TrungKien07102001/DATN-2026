@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>StudyGuard - Học tập trung</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ============ MÀN HÌNH TẢI MÔ HÌNH ============ -->
+<div id="loader" class="loader">
+  <div class="loader-card">
+    <div class="loader-owl">🦉</div>
+    <h1>StudyGuard</h1>
+    <p id="loaderText">Đang chuẩn bị…</p>
+    <div class="progress"><div id="loaderBar" class="progress-bar" style="width:5%"></div></div>
+    <div id="loaderError" class="loader-error hidden"></div>
+    <div id="loaderAction" class="loader-action hidden"></div>
+  </div>
+</div>
+
+<div id="app" class="app">
+  <!-- ============ THANH TRÊN ============ -->
+  <header class="topbar">
+    <div class="brand"><span class="brand-owl">🦉</span><span>Study<b>Guard</b></span></div>
+    <nav class="nav">
+      <button class="nav-btn active" data-go="home">🏠 Trang chủ</button>
+      <button class="nav-btn" data-go="library">📚 Bài học</button>
+      <button class="nav-btn" data-go="history">📊 Lịch sử tập trung</button>
+      <button class="nav-btn" data-go="settings">⚙️ Cài đặt</button>
+    </nav>
+    <div id="studentChip" class="student-chip hidden">
+      <div id="studentChipAvatar"></div>
+      <div><b id="studentChipName"></b><small id="studentChipClass"></small></div>
+      <button id="btnLogout" class="chip-x" title="Đổi người học">⇄</button>
+    </div>
+  </header>
+
+  <main class="screens">
+    <!-- ============ TRANG CHỦ / ĐIỂM DANH ============ -->
+    <section class="screen active" id="screen-home">
+      <div class="home-grid">
+        <div class="card hero">
+          <div class="hero-text">
+            <h1 id="homeTitle">Chào bạn! 👋</h1>
+            <p id="homeSub">Nhìn vào camera rồi bấm <b>Điểm danh</b> để bắt đầu học nhé.</p>
+          </div>
+          <div class="cam-circle">
+            <video id="homeVideo" class="mirror" autoplay muted playsinline></video>
+            <canvas id="homeCanvas" class="mirror"></canvas>
+            <div class="cam-ring" id="homeRing"></div>
+          </div>
+          <div id="homeStatus" class="status-pill">📷 Đang mở camera…</div>
+          <div class="hero-actions" id="homeActionsGuest">
+            <button id="btnCheckin" class="btn btn-primary btn-xl">📸 Điểm danh</button>
+            <button id="btnGoRegister" class="btn btn-ghost">➕ Đăng ký học sinh mới</button>
+          </div>
+          <div class="hero-actions hidden" id="homeActionsUser">
+            <button id="btnGoLearn" class="btn btn-primary btn-xl">📚 Vào học thôi!</button>
+            <button id="btnSwitchUser" class="btn btn-ghost">⇄ Đổi người học</button>
+          </div>
+        </div>
+
+        <div class="side-col">
+          <div class="card">
+            <h3>🗓️ Điểm danh hôm nay</h3>
+            <ul id="todayList" class="today-list"></ul>
+          </div>
+          <div class="card tips">
+            <h3>💡 Nội quy giờ tự học</h3>
+            <ul>
+              <li>Ngồi ngay ngắn, mặt hướng vào màn hình.</li>
+              <li>Khi học, máy tính sẽ <b>bị khóa</b> – chỉ dùng được bài học và công cụ bên phải.</li>
+              <li>Nếu rời chỗ, bài học tự <b>tạm dừng</b>. Quay lại và bấm <b>Tiếp tục</b>.</li>
+              <li>Mức độ tập trung được lưu lại để thầy cô / bố mẹ xem.</li>
+            </ul>
+            <button id="btnHomeReset" class="link-btn">🔄 Reset lại từ đầu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ĐĂNG KÝ KHUÔN MẶT ============ -->
+    <section class="screen" id="screen-register">
+      <div class="register-grid">
+        <div class="card">
+          <h2 id="regTitle">➕ Đăng ký khuôn mặt học sinh</h2>
+          <p class="muted">Chỉ cần đăng ký <b>một lần</b>. Hệ thống sẽ chụp 5 ảnh ở các góc khác nhau.</p>
+          <label class="field">Họ và tên
+            <input id="regName" type="text" maxlength="60" placeholder="VD: Nguyễn Minh An">
+          </label>
+          <label class="field">Lớp
+            <input id="regClass" type="text" maxlength="20" placeholder="VD: 5A">
+          </label>
+          <div class="reg-steps" id="regSteps"></div>
+          <div class="row gap">
+            <button id="btnRegStart" class="btn btn-primary">📸 Bắt đầu chụp</button>
+            <button id="btnRegCancel" class="btn btn-ghost">Hủy</button>
+          </div>
+        </div>
+        <div class="card reg-cam-card">
+          <div class="cam-box big">
+            <video id="regVideo" class="mirror" autoplay muted playsinline></video>
+            <canvas id="regCanvas" class="mirror"></canvas>
+            <div class="face-guide"></div>
+          </div>
+          <div id="regInstruction" class="reg-instruction">Đặt khuôn mặt vào giữa khung hình</div>
+          <div id="regThumbs" class="reg-thumbs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THƯ VIỆN BÀI HỌC ============ -->
+    <section class="screen" id="screen-library">
+      <div class="lib-head">
+        <div>
+          <h2>📚 Thư viện bài học</h2>
+          <p class="muted" id="libSub">Chọn bài giảng hoặc video trong máy tính để học.</p>
+          <p class="muted small" id="libWhere"></p>
+        </div>
+        <div class="row gap">
+          <div class="seg" id="libFilter">
+            <button class="active" data-f="all">Tất cả</button>
+            <button data-f="video">🎬 Video</button>
+            <button data-f="doc">📄 Tài liệu</button>
+          </div>
+          <button id="btnRestoreSamples" class="btn btn-ghost hidden">📦 Thêm lại bài học mẫu</button>
+          <button id="btnAddLesson" class="btn btn-primary" title="Chỉ thầy cô / phụ huynh (cần mã PIN)">🔐 ➕ Thêm bài học (thầy cô / phụ huynh)</button>
+        </div>
+      </div>
+      <div id="lessonGrid" class="lesson-grid"></div>
+    </section>
+
+    <!-- ============ LỊCH SỬ / MỨC ĐỘ TẬP TRUNG ============ -->
+    <section class="screen" id="screen-history">
+      <div class="lib-head">
+        <div>
+          <h2>📊 Lịch sử học & mức độ tập trung</h2>
+          <p class="muted">Mọi buổi học đều được lưu lại để thầy cô / phụ huynh theo dõi.</p>
+        </div>
+        <div class="row gap">
+          <select id="histStudent" class="select"></select>
+          <div class="seg" id="histTabs">
+            <button class="active" data-t="sessions">Phiên học</button>
+            <button data-t="attendance">Điểm danh</button>
+          </div>
+          <button id="btnExport" class="btn btn-ghost">⬇️ Xuất Excel (CSV)</button>
+        </div>
+      </div>
+      <div id="histStats" class="stat-row"></div>
+      <div id="histChartCard" class="card">
+        <h3>Điểm tập trung các buổi gần đây</h3>
+        <div id="histChart" class="bar-chart"></div>
+      </div>
+      <div class="card table-card">
+        <table class="table" id="histTable"></table>
+      </div>
+    </section>
+
+    <!-- ============ CÀI ĐẶT ============ -->
+    <section class="screen" id="screen-settings">
+      <h2>⚙️ Cài đặt (dành cho thầy cô / phụ huynh)</h2>
+      <div class="settings-grid">
+        <div class="card">
+          <h3>👨‍🎓 Học sinh đã đăng ký</h3>
+          <div id="studentList" class="student-list"></div>
+          <button id="btnSetRegister" class="btn btn-primary">➕ Đăng ký học sinh mới</button>
+        </div>
+        <div class="card">
+          <h3>🎯 Kiểm soát khi học</h3>
+          <label class="field">Độ chặt khi so khớp khuôn mặt: <b id="valThreshold"></b>
+            <input id="setThreshold" type="range" min="0.35" max="0.65" step="0.01">
+            <small class="muted">Nhỏ hơn = chặt hơn (khó nhận nhầm người), lớn hơn = dễ nhận hơn.</small>
+          </label>
+          <label class="field">Vắng mặt bao nhiêu giây thì tạm dừng
+            <input id="setAbsent" type="number" min="2" max="60">
+          </label>
+          <label class="field">Mất tập trung liên tục bao nhiêu giây thì tạm dừng
+            <input id="setDistract" type="number" min="5" max="300">
+          </label>
+          <label class="field">Nhắm mắt (ngủ gật) liên tục bao nhiêu giây thì tạm dừng
+            <input id="setSleepy" type="number" min="4" max="120">
+            <small class="muted">Nhắm mắt quá 3 giây là đã có chuông nhắc.</small>
+          </label>
+          <label class="field check">
+            <input id="setLiveness" type="checkbox"> Chống gian lận bằng ảnh chụp (kiểm tra chớp mắt / cử động)
+          </label>
+          <label class="field">Không thấy chớp mắt hay cử động trong (giây) thì yêu cầu xác minh
+            <input id="setLivenessSec" type="number" min="20" max="600">
+          </label>
+          <p class="muted small" id="eyeDetectorInfo"></p>
+          <label class="field">Thời gian học tối thiểu với tài liệu PDF/ảnh (phút)
+            <input id="setMinDoc" type="number" min="0" max="120">
+          </label>
+          <button id="btnSaveSettings" class="btn btn-primary">💾 Lưu cài đặt</button>
+        </div>
+        <div class="card">
+          <h3>🤖 Trợ lý AI trong màn hình học</h3>
+          <p class="muted small">Nhập khóa API (OpenAI hoặc dịch vụ tương thích) để học sinh hỏi bài <b>ngay trong màn hình học</b> mà không cần mở trang web bên ngoài. Trợ lý được dặn trả lời ngắn gọn, dễ hiểu, gợi ý từng bước thay vì cho ngay đáp án. Câu hỏi của học sinh được ghi vào nhật ký buổi học.</p>
+          <label class="field">Khóa API
+            <input id="setAiKey" type="password" placeholder="sk-..." autocomplete="off">
+          </label>
+          <label class="field">Địa chỉ máy chủ
+            <input id="setAiBase" type="text" placeholder="https://api.openai.com/v1">
+          </label>
+          <label class="field">Mô hình
+            <input id="setAiModel" type="text" placeholder="gpt-4o-mini">
+          </label>
+          <label class="field check" id="rowPopup">
+            <input id="setPopup" type="checkbox"> Khi chưa có khóa API: cho phép mở trang ChatGPT ở cửa sổ riêng (màn hình sẽ không còn khóa chặt)
+          </label>
+          <div class="row gap wrap">
+            <button id="btnSaveAi" class="btn btn-primary">💾 Lưu</button>
+            <button id="btnTestAi" class="btn btn-ghost">🔌 Kiểm tra kết nối</button>
+          </div>
+          <p id="aiTestResult" class="muted small" style="margin-top:10px"></p>
+        </div>
+        <div class="card">
+          <h3>🔐 Mã PIN & dữ liệu</h3>
+          <p id="pinWarn" class="web-note hidden">⚠️ Bạn đang dùng mã PIN dễ đoán. Hãy đổi mã PIN mới để học sinh không tự mở được.</p>
+          <label class="field">Mã PIN mới (4–8 chữ số)
+            <input id="setPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••">
+          </label>
+          <button id="btnSavePin" class="btn btn-ghost">Đổi mã PIN</button>
+          <hr>
+          <h3>💾 Nơi lưu dữ liệu</h3>
+          <div id="dataPath" class="data-path"></div>
+          <div class="row gap wrap">
+            <button id="btnPickData" class="btn btn-primary hidden">📂 Chọn thư mục lưu dữ liệu</button>
+            <button id="btnOpenData" class="btn btn-ghost">📂 Mở thư mục dữ liệu</button>
+            <button id="btnQuit" class="btn btn-danger">⏻ Thoát ứng dụng</button>
+          </div>
+          <hr>
+          <p class="muted small">Đưa ứng dụng về như lúc mới cài (xóa hết học sinh, khuôn mặt, bài học, lịch sử):</p>
+          <button id="btnResetAll" class="btn btn-danger">🔄 Reset lại từ đầu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ MÀN HÌNH HỌC (KHÓA) ============ -->
+<div id="study" class="study hidden">
+  <div class="study-main">
+    <div class="study-head">
+      <div class="study-title">
+        <span id="studyIcon">🎬</span>
+        <div>
+          <b id="studyLessonTitle">Bài học</b>
+          <small id="studyStudent"></small>
+        </div>
+      </div>
+      <div class="study-meta">
+        <span class="meta-pill">⏱️ <b id="studyTimer">00:00</b></span>
+        <span class="meta-pill">⏸️ Tạm dừng: <b id="studyPauses">0</b></span>
+        <span class="meta-pill lock-pill" id="lockPill">🔒 Đang khóa màn hình</span>
+      </div>
+    </div>
+    <div class="study-stage">
+      <div id="lessonContainer" class="lesson-container"></div>
+      <div id="overlayLayer" class="overlay-layer"></div>
+      <!-- Lớp phủ tạm dừng -->
+      <div id="pauseOverlay" class="pause-overlay hidden">
+        <div class="pause-card">
+          <div id="pauseIcon" class="pause-icon">🙈</div>
+          <h2 id="pauseTitle">Tạm dừng</h2>
+          <p id="pauseText"></p>
+          <p id="pauseMsg" class="pause-msg"></p>
+          <button id="btnResume" class="btn btn-primary btn-xl">▶ Tiếp tục học</button>
+          <div class="break-box">
+            <button id="btnPinOverride" class="btn btn-ghost hidden">🔐 Thầy cô / bố mẹ cho học tiếp</button>
+          </div>
+        </div>
+      </div>
+      <div id="studyNudge" class="nudge hidden"></div>
+    </div>
+  </div>
+
+  <aside class="study-side">
+    <div class="cam-box small">
+      <video id="studyVideo" class="mirror" autoplay muted playsinline></video>
+      <canvas id="studyCanvas" class="mirror"></canvas>
+      <div id="camStatus" class="cam-status">📷 Đang mở…</div>
+    </div>
+    <div class="focus-card">
+      <div class="focus-top">
+        <span>Mức tập trung</span>
+        <b id="focusPct">--%</b>
+      </div>
+      <div class="focus-bar"><div id="focusBar"></div></div>
+      <div class="focus-legend">
+        <span><i class="dot f"></i>Tập trung <b id="secF">0:00</b></span>
+        <span><i class="dot d"></i>Lơ là <b id="secD">0:00</b></span>
+        <span><i class="dot a"></i>Vắng <b id="secA">0:00</b></span>
+      </div>
+    </div>
+    <div class="tools-title">🧰 Công cụ học tập</div>
+    <div class="tools-grid" id="toolsGrid">
+      <button data-tool="chatgpt" title="Trợ lý AI (ChatGPT)"><span>🤖</span>Hỏi bài AI</button>
+      <button data-tool="calc" title="Máy tính cầm tay"><span>🧮</span>Máy tính</button>
+      <button data-overlay="ruler" title="Thước kẻ"><span>📏</span>Thước kẻ</button>
+      <button data-overlay="protractor" title="Thước đo góc"><span>📐</span>Đo góc</button>
+      <button data-tool="times" title="Bảng cửu chương"><span>✖️</span>Cửu chương</button>
+      <button data-tool="translate" title="Dịch / từ điển"><span>🌐</span>Dịch</button>
+      <button data-tool="notes" title="Ghi chú"><span>📝</span>Ghi chú</button>
+      <button data-tool="draw" title="Bảng nháp"><span>✏️</span>Bảng nháp</button>
+      <button data-tool="timer" title="Hẹn giờ"><span>⏰</span>Hẹn giờ</button>
+    </div>
+    <div id="toolPanel" class="tool-panel hidden">
+      <div class="tool-head">
+        <b id="toolTitle">Công cụ</b>
+        <div class="row">
+          <button id="btnToolWide" class="icon-btn" title="Mở rộng / thu nhỏ">⤢</button>
+          <button id="btnToolClose" class="icon-btn" title="Đóng">✕</button>
+        </div>
+      </div>
+      <div id="toolBody" class="tool-body"></div>
+    </div>
+    <div class="study-actions">
+      <button id="btnPause" class="btn btn-pause">⏸️ Tạm dừng</button>
+      <button id="btnFinish" class="btn btn-finish">🏁 Kết thúc bài học</button>
+    </div>
+  </aside>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toasts" class="toasts"></div>
+
+<script src="js/fetch-shim.js"></script>
+<script src="../node_modules/@vladmandic/face-api/dist/face-api.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/face.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/study.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

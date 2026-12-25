@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Toán lớp 4 – Làm quen với phân số</title>
+<style>
+  body { font-family: 'Nunito', 'Segoe UI', Arial, sans-serif; margin: 0; background: #FFFDF6; color: #1F2A44; line-height: 1.6; }
+  .page { max-width: 820px; margin: 0 auto; padding: 36px 28px 60px; }
+  h1 { font-size: 34px; margin: 0 0 6px; }
+  .tag { display: inline-block; background: #FFC23C; padding: 3px 12px; border-radius: 99px; font-weight: 800; font-size: 14px; }
+  h2 { margin-top: 34px; color: #4F6BED; }
+  .box { background: #fff; border-radius: 18px; padding: 18px 22px; box-shadow: 0 4px 18px rgba(31,42,68,.08); margin: 14px 0; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-weight: 900; font-size: 22px; margin: 0 4px; }
+  .frac span:first-child { border-bottom: 3px solid currentColor; padding: 0 6px; }
+  .pizza { display: flex; gap: 26px; flex-wrap: wrap; align-items: center; }
+  svg { width: 130px; height: 130px; }
+  .q { margin: 14px 0; }
+  .q button { margin: 4px 6px 4px 0; border: 2px solid #EFE3D0; background: #fff; border-radius: 99px; padding: 6px 16px; font: inherit; font-weight: 800; cursor: pointer; }
+  .q button.right { background: #2BB673; color: #fff; border-color: #2BB673; }
+  .q button.wrong { background: #EF4F4F; color: #fff; border-color: #EF4F4F; }
+  .score { font-size: 20px; font-weight: 900; }
+</style>
+</head>
+<body>
+<div class="page">
+  <span class="tag">📐 Toán lớp 4 · Bài mẫu</span>
+  <h1>Làm quen với phân số 🍕</h1>
+  <p>Hôm nay chúng ta học cách dùng <b>phân số</b> để nói về “một phần của một cái gì đó”.</p>
+
+  <h2>1. Phân số là gì?</h2>
+  <div class="box pizza">
+    <svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#FDEFD9" stroke="#1F2A44" stroke-width="3"/>
+      <path d="M50 50 L50 4 A46 46 0 0 1 96 50 Z" fill="#FF9F1C" stroke="#1F2A44" stroke-width="3"/>
+      <line x1="50" y1="4" x2="50" y2="96" stroke="#1F2A44" stroke-width="3"/>
+      <line x1="4" y1="50" x2="96" y2="50" stroke="#1F2A44" stroke-width="3"/>
+    </svg>
+    <div>
+      <p>Chiếc bánh được chia thành <b>4 phần bằng nhau</b>. Đã tô màu <b>1 phần</b>.</p>
+      <p>Ta viết: <span class="frac"><span>1</span><span>4</span></span> và đọc là “<b>một phần tư</b>”.</p>
+      <p>• Số ở trên gạch ngang là <b>tử số</b> (số phần được tô).<br>• Số ở dưới là <b>mẫu số</b> (tổng số phần bằng nhau).</p>
+    </div>
+  </div>
+
+  <h2>2. Ví dụ</h2>
+  <div class="box">
+    <p>🍫 Thanh sô-cô-la có 5 miếng, An ăn 2 miếng → An đã ăn <span class="frac"><span>2</span><span>5</span></span> thanh sô-cô-la.</p>
+    <p>🍉 Quả dưa chia 8 phần, còn lại 3 phần → còn <span class="frac"><span>3</span><span>8</span></span> quả dưa.</p>
+    <p>💡 Mẫu số luôn <b>khác 0</b>.</p>
+  </div>
+
+  <h2>3. Luyện tập nhanh ✍️</h2>
+  <div class="box" id="quiz">
+    <div class="q" data-a="b">
+      <p><b>Câu 1.</b> Hình tròn chia 6 phần bằng nhau, tô 5 phần. Phân số chỉ phần đã tô là:</p>
+      <button data-k="a">6/5</button><button data-k="b">5/6</button><button data-k="c">1/6</button>
+    </div>
+    <div class="q" data-a="c">
+      <p><b>Câu 2.</b> Trong phân số 3/7, mẫu số là:</p>
+      <button data-k="a">3</button><button data-k="b">10</button><button data-k="c">7</button>
+    </div>
+    <div class="q" data-a="a">
+      <p><b>Câu 3.</b> “Hai phần ba” được viết là:</p>
+      <button data-k="a">2/3</button><button data-k="b">3/2</button><button data-k="c">2/5</button>
+    </div>
+    <p class="score" id="score"></p>
+  </div>
+  <p>🎉 Học xong rồi! Hãy dùng <b>📝 Ghi chú</b> bên phải để ghi lại: tử số là gì, mẫu số là gì nhé.</p>
+</div>
+<script>
+  let right = 0, done = 0;
+  document.querySelectorAll('.q').forEach(q => {
+    q.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      if (q.dataset.done) return;
+      q.dataset.done = 1; done++;
+      if (b.dataset.k === q.dataset.a) { b.classList.add('right'); right++; }
+      else { b.classList.add('wrong'); q.querySelector(`[data-k="${q.dataset.a}"]`).classList.add('right'); }
+      if (done === 3) document.getElementById('score').textContent = `Bạn đúng ${right}/3 câu ${right === 3 ? '🌟 Xuất sắc!' : '👍 Cố lên nhé!'}`;
+    }));
+  });
+</script>
+</body>
+</html>

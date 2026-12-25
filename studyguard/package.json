@@ -1,0 +1,25 @@
+{
+  "name": "studyguard",
+  "productName": "StudyGuard",
+  "version": "1.0.0",
+  "description": "Ứng dụng tự học có điểm danh bằng khuôn mặt, khóa màn hình khi học và đánh giá mức độ tập trung qua camera",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "keywords": [
+    "e-learning",
+    "face-recognition",
+    "attendance",
+    "focus-tracking",
+    "electron"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@vladmandic/face-api": "^1.7.14"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}

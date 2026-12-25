@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Khoa học lớp 4 – Vòng tuần hoàn của nước</title>
+<style>
+  body { font-family: 'Nunito', 'Segoe UI', Arial, sans-serif; margin: 0; background: #F2F8FF; color: #1F2A44; line-height: 1.6; }
+  .page { max-width: 900px; margin: 0 auto; padding: 34px 28px 70px; }
+  h1 { font-size: 34px; margin: 6px 0; }
+  h2 { margin-top: 30px; color: #2F80D0; }
+  .tag { display: inline-block; background: #FFC23C; padding: 3px 12px; border-radius: 99px; font-weight: 800; font-size: 14px; }
+  .scene { background: #fff; border-radius: 22px; box-shadow: 0 4px 18px rgba(31,42,68,.08); overflow: hidden; }
+  svg { display: block; width: 100%; height: auto; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+  .step { background: #fff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 4px 14px rgba(31,42,68,.06); border-top: 6px solid #2F80D0; }
+  .step b { display: block; font-size: 17px; }
+  .step small { color: #5B6782; font-weight: 700; }
+  .box { background: #fff; border-radius: 18px; padding: 18px 22px; box-shadow: 0 4px 18px rgba(31,42,68,.08); margin: 14px 0; }
+  .q { margin: 10px 0 16px; }
+  .q button { margin: 4px 6px 4px 0; border: 2px solid #DCE6F5; background: #fff; border-radius: 99px; padding: 6px 16px; font: inherit; font-weight: 800; cursor: pointer; }
+  .q button.right { background: #2BB673; color: #fff; border-color: #2BB673; }
+  .q button.wrong { background: #EF4F4F; color: #fff; border-color: #EF4F4F; }
+  @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-120px); opacity: 0; } }
+  @keyframes fall { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(150px); opacity: 0; } }
+  @keyframes drift { 50% { transform: translateX(26px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .vap { animation: rise 3s linear infinite; }
+  .drop { animation: fall 1.6s linear infinite; }
+  .cloud { animation: drift 6s ease-in-out infinite; }
+  .rays { transform-origin: 90px 80px; animation: spin 20s linear infinite; }
+</style>
+</head>
+<body>
+<div class="page">
+  <span class="tag">💧 Khoa học lớp 4 · Bài mẫu</span>
+  <h1>Vòng tuần hoàn của nước trong tự nhiên</h1>
+  <p>Nước trên Trái Đất không mất đi mà luôn <b>chuyển động thành một vòng</b>: từ biển lên trời, rồi lại từ trời về biển.</p>
+
+  <div class="scene">
+    <svg viewBox="0 0 800 420">
+      <rect width="800" height="420" fill="#DFF0FF"/>
+      <g class="rays"><g stroke="#FFC23C" stroke-width="6" stroke-linecap="round">
+        <line x1="90" y1="20" x2="90" y2="35"/><line x1="90" y1="125" x2="90" y2="140"/><line x1="30" y1="80" x2="45" y2="80"/><line x1="135" y1="80" x2="150" y2="80"/>
+        <line x1="48" y1="38" x2="58" y2="48"/><line x1="122" y1="112" x2="132" y2="122"/><line x1="48" y1="122" x2="58" y2="112"/><line x1="122" y1="48" x2="132" y2="38"/></g></g>
+      <circle cx="90" cy="80" r="36" fill="#FFC23C"/>
+      <polygon points="430,330 560,150 640,250 700,190 800,330" fill="#7FB77E"/>
+      <polygon points="560,150 585,185 535,185" fill="#fff"/>
+      <rect x="0" y="330" width="800" height="90" fill="#3B8FE0"/>
+      <path d="M0 330 Q 50 318 100 330 T 200 330 T 300 330 T 400 330" fill="none" stroke="#8CC4F5" stroke-width="4"/>
+      <path d="M640 330 C 620 360, 520 360, 420 345" fill="none" stroke="#3B8FE0" stroke-width="14" stroke-linecap="round"/>
+      <g fill="#8CC4F5">
+        <text class="vap" style="animation-delay:0s" x="160" y="320" font-size="26">〰</text>
+        <text class="vap" style="animation-delay:1s" x="230" y="320" font-size="26">〰</text>
+        <text class="vap" style="animation-delay:2s" x="300" y="320" font-size="26">〰</text>
+      </g>
+      <g class="cloud">
+        <g fill="#fff" stroke="#C9D9EA" stroke-width="3">
+          <ellipse cx="300" cy="90" rx="70" ry="34"/><ellipse cx="350" cy="72" rx="52" ry="34"/><ellipse cx="400" cy="92" rx="60" ry="30"/>
+        </g>
+      </g>
+      <g fill="#3B8FE0">
+        <ellipse class="drop" style="animation-delay:0s" cx="560" cy="130" rx="4" ry="8"/>
+        <ellipse class="drop" style="animation-delay:.5s" cx="600" cy="125" rx="4" ry="8"/>
+        <ellipse class="drop" style="animation-delay:1s" cx="640" cy="132" rx="4" ry="8"/>
+        <ellipse class="drop" style="animation-delay:.25s" cx="680" cy="128" rx="4" ry="8"/>
+      </g>
+      <g fill="#fff" stroke="#9AA7BF" stroke-width="3">
+        <ellipse cx="610" cy="100" rx="62" ry="28" fill="#B7C3D6"/><ellipse cx="655" cy="88" rx="44" ry="26" fill="#B7C3D6"/>
+      </g>
+      <g font-family="Nunito, Segoe UI, Arial" font-weight="900" font-size="20" fill="#1F2A44">
+        <text x="150" y="250">① Bay hơi</text>
+        <text x="270" y="160">② Ngưng tụ</text>
+        <text x="560" y="40">③ Mưa</text>
+        <text x="450" y="390" fill="#fff">④ Chảy về biển</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="steps">
+    <div class="step"><b>① Bay hơi ☀️</b><small>Mặt trời làm nước ở biển, sông, hồ nóng lên và bay hơi thành <b>hơi nước</b>.</small></div>
+    <div class="step" style="border-color:#8CC4F5"><b>② Ngưng tụ ☁️</b><small>Lên cao gặp lạnh, hơi nước ngưng tụ thành những giọt nhỏ tạo thành <b>mây</b>.</small></div>
+    <div class="step" style="border-color:#9AA7BF"><b>③ Mưa 🌧️</b><small>Các giọt nước trong mây to dần, nặng rồi rơi xuống thành <b>mưa</b>.</small></div>
+    <div class="step" style="border-color:#7FB77E"><b>④ Chảy về biển 🌊</b><small>Nước mưa chảy thành suối, sông rồi lại <b>đổ ra biển</b>. Vòng lặp lại!</small></div>
+  </div>
+
+  <h2>Câu hỏi ôn tập ✍️</h2>
+  <div class="box" id="quiz">
+    <div class="q" data-a="b"><b>1.</b> Nước biến thành hơi nước nhờ đâu?<br>
+      <button data-k="a">Gió lạnh</button><button data-k="b">Nhiệt của Mặt Trời</button><button data-k="c">Cây xanh</button></div>
+    <div class="q" data-a="a"><b>2.</b> Mây được tạo thành do hơi nước…<br>
+      <button data-k="a">gặp lạnh và ngưng tụ</button><button data-k="b">bị đun sôi</button><button data-k="c">chảy ra biển</button></div>
+    <div class="q" data-a="c"><b>3.</b> Sắp xếp đúng thứ tự vòng tuần hoàn:<br>
+      <button data-k="a">Mưa → Bay hơi → Mây</button><button data-k="b">Mây → Bay hơi → Mưa</button><button data-k="c">Bay hơi → Mây → Mưa</button></div>
+    <b id="score"></b>
+  </div>
+</div>
+<script>
+  let right = 0, done = 0;
+  document.querySelectorAll('.q').forEach(q => {
+    q.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      if (q.dataset.done) return;
+      q.dataset.done = 1; done++;
+      if (b.dataset.k === q.dataset.a) { b.classList.add('right'); right++; }
+      else { b.classList.add('wrong'); q.querySelector(`[data-k="${q.dataset.a}"]`).classList.add('right'); }
+      if (done === 3) document.getElementById('score').textContent = `Bạn đúng ${right}/3 câu ${right === 3 ? '🌟 Xuất sắc!' : '👍 Cố lên nhé!'}`;
+    }));
+  });
+</script>
+</body>
+</html>

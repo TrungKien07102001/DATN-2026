@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Toán lớp 3 – Đo độ dài bằng thước kẻ</title>
+<style>
+  body { font-family: 'Nunito', 'Segoe UI', Arial, sans-serif; margin: 0; background: #FFFDF6; color: #1F2A44; line-height: 1.6; }
+  .page { max-width: 860px; margin: 0 auto; padding: 34px 28px 70px; }
+  h1 { font-size: 34px; margin: 6px 0; }
+  h2 { margin-top: 32px; color: #4F6BED; }
+  .tag { display: inline-block; background: #FFC23C; padding: 3px 12px; border-radius: 99px; font-weight: 800; font-size: 14px; }
+  .box { background: #fff; border-radius: 18px; padding: 18px 22px; box-shadow: 0 4px 18px rgba(31,42,68,.08); margin: 14px 0; }
+  .hint { background: #E8ECFF; border-radius: 14px; padding: 12px 16px; font-weight: 700; }
+  .seg { position: relative; height: 70px; margin: 6px 0 4px 40px; }
+  .line { position: absolute; left: 0; top: 30px; height: 4px; border-radius: 2px; }
+  .line::before, .line::after { content: ''; position: absolute; top: -8px; width: 4px; height: 20px; border-radius: 2px; background: inherit; }
+  .line::before { left: -2px; } .line::after { right: -2px; }
+  .lbl { position: absolute; top: 0; font-weight: 900; font-size: 18px; }
+  .q { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 18px; font-weight: 700; }
+  input { width: 80px; font: inherit; font-weight: 900; font-size: 18px; text-align: center; border: 2px solid #EFE3D0; border-radius: 12px; padding: 6px; }
+  button { font: inherit; font-weight: 800; border: 0; background: #4F6BED; color: #fff; border-radius: 99px; padding: 8px 18px; cursor: pointer; }
+  .ok { color: #2BB673; font-weight: 900; } .no { color: #EF4F4F; font-weight: 900; }
+  table { border-collapse: collapse; margin-top: 8px; }
+  td { padding: 6px 14px; border-bottom: 1px dashed #EFE3D0; font-weight: 700; }
+  .pencil { margin: 10px 0 0 40px; display: block; }
+</style>
+</head>
+<body>
+<div class="page">
+  <span class="tag">📏 Toán lớp 3 · Bài mẫu</span>
+  <h1>Đo độ dài bằng thước kẻ</h1>
+  <p>Hôm nay chúng ta học cách dùng <b>thước kẻ</b> để đo độ dài đoạn thẳng theo đơn vị <b>xăng-ti-mét (cm)</b> và <b>mi-li-mét (mm)</b>.</p>
+
+  <h2>1. Ghi nhớ</h2>
+  <div class="box">
+    <table>
+      <tr><td>1 cm</td><td>= 10 mm</td></tr>
+      <tr><td>1 dm</td><td>= 10 cm</td></tr>
+      <tr><td>1 m</td><td>= 100 cm</td></tr>
+    </table>
+    <p style="margin-top:12px">✏️ <b>Cách đo:</b> đặt <b>vạch 0</b> của thước trùng với đầu bên trái của đoạn thẳng, mép thước sát đoạn thẳng. Đọc số ở vạch trùng với đầu bên phải.</p>
+  </div>
+
+  <h2>2. Thực hành đo 📏</h2>
+  <div class="hint">👉 Bấm nút <b>📏 Thước kẻ</b> ở cột công cụ bên phải. Kéo thước đặt lên từng đoạn thẳng dưới đây rồi ghi kết quả.</div>
+
+  <div class="box">
+    <div class="seg"><span class="lbl" style="left:-6px">A</span><span class="lbl" style="left:calc(6cm - 6px)">B</span><div class="line" style="width:6cm;background:#EF4F4F"></div></div>
+    <div class="q">Đoạn thẳng AB dài <input data-a="6"> cm <button>Kiểm tra</button><span></span></div>
+
+    <div class="seg"><span class="lbl" style="left:-6px">C</span><span class="lbl" style="left:calc(9cm - 6px)">D</span><div class="line" style="width:9cm;background:#4F6BED"></div></div>
+    <div class="q">Đoạn thẳng CD dài <input data-a="9"> cm <button>Kiểm tra</button><span></span></div>
+
+    <div class="seg"><span class="lbl" style="left:-6px">E</span><span class="lbl" style="left:calc(4.5cm - 6px)">G</span><div class="line" style="width:4.5cm;background:#2BB673"></div></div>
+    <div class="q">Đoạn thẳng EG dài <input data-a="45"> mm <button>Kiểm tra</button><span></span></div>
+
+    <svg class="pencil" style="width:12cm;height:1.2cm" viewBox="0 0 120 12" preserveAspectRatio="none">
+      <rect x="0" y="2" width="96" height="8" fill="#FFC23C"/>
+      <rect x="0" y="2" width="8" height="8" fill="#EF4F4F"/>
+      <rect x="8" y="2" width="4" height="8" fill="#B0B7C8"/>
+      <polygon points="96,2 120,6 96,10" fill="#F2D3A0"/>
+      <polygon points="114,4.9 120,6 114,7.1" fill="#1F2A44"/>
+    </svg>
+    <div class="q">Chiếc bút chì dài <input data-a="12"> cm <button>Kiểm tra</button><span></span></div>
+  </div>
+
+  <h2>3. Đổi đơn vị 🔁</h2>
+  <div class="box">
+    <div class="q">3 cm = <input data-a="30"> mm <button>Kiểm tra</button><span></span></div>
+    <div class="q">50 mm = <input data-a="5"> cm <button>Kiểm tra</button><span></span></div>
+    <div class="q">2 m = <input data-a="200"> cm <button>Kiểm tra</button><span></span></div>
+  </div>
+  <p>🎉 Làm xong rồi! Hãy dùng <b>📝 Ghi chú</b> để ghi lại: 1 cm = ? mm nhé.</p>
+</div>
+<script>
+  document.querySelectorAll('.q').forEach(q => {
+    const input = q.querySelector('input'), btn = q.querySelector('button'), out = q.querySelector('span');
+    const check = () => {
+      const v = Number(String(input.value).replace(',', '.'));
+      if (!input.value) { out.textContent = ''; return; }
+      if (v === Number(input.dataset.a)) { out.className = 'ok'; out.textContent = '✔ Đúng rồi!'; }
+      else { out.className = 'no'; out.textContent = '✘ Chưa đúng, đo lại nhé!'; }
+    };
+    btn.addEventListener('click', check);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+  });
+</script>
+</body>
+</html>

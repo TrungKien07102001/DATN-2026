@@ -1,0 +1,8 @@
+[
+  { "key": "bang-nhan-2", "file": "Toan-lop-2-Bang-nhan-2.webm", "title": "Toán 2 – Bảng nhân 2 (video)", "icon": "🎬", "subject": "Toán lớp 2" },
+  { "key": "do-do-dai", "file": "Toan-lop-3-Do-do-dai.html", "title": "Toán 3 – Đo độ dài bằng thước kẻ", "icon": "📏", "subject": "Toán lớp 3" },
+  { "key": "phan-so", "file": "Toan-lop-4-Phan-so.html", "title": "Toán 4 – Làm quen với phân số", "icon": "🍕", "subject": "Toán lớp 4" },
+  { "key": "goc", "file": "Toan-lop-4-Goc.html", "title": "Toán 4 – Góc nhọn, vuông, tù, bẹt", "icon": "📐", "subject": "Toán lớp 4" },
+  { "key": "animals", "file": "Tieng-Anh-lop-3-Animals.html", "title": "Tiếng Anh 3 – Animals (Con vật)", "icon": "🐾", "subject": "Tiếng Anh lớp 3" },
+  { "key": "vong-tuan-hoan-nuoc", "file": "Khoa-hoc-lop-4-Vong-tuan-hoan-nuoc.html", "title": "Khoa học 4 – Vòng tuần hoàn của nước", "icon": "💧", "subject": "Khoa học lớp 4" }
+]
